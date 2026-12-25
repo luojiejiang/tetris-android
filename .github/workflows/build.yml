@@ -1,0 +1,95 @@
+name: Build Android APK
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: android-build-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Extract source archive
+        run: |
+          if [ -f tetris-source.zip ]; then
+            rm -rf _src
+            mkdir -p _src
+            unzip -q tetris-source.zip -d _src
+          else
+            echo "tetris-source.zip not found; using repository files"
+            rm -rf _src
+            mkdir -p _src
+            cp -r app _src/
+            cp build.gradle settings.gradle gradle.properties _src/
+          fi
+          ls -la _src
+          ls -la _src/app
+
+      - name: Set up JDK 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - name: Set up Android SDK
+        uses: android-actions/setup-android@v3
+
+      - name: Install Android SDK packages
+        run: sdkmanager "platforms;android-34" "build-tools;34.0.0"
+
+      - name: Install Gradle 8.7
+        run: |
+          wget -q https://services.gradle.org/distributions/gradle-8.7-bin.zip
+          unzip -q gradle-8.7-bin.zip -d "$HOME"
+          echo "$HOME/gradle-8.7/bin" >> "$GITHUB_PATH"
+
+      - name: Build debug APK
+        working-directory: _src
+        run: gradle assembleDebug --no-daemon --stacktrace
+
+      - name: Upload APK artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: tetris-android-debug
+          path: _src/app/build/outputs/apk/debug/app-debug.apk
+
+      - name: Publish APK release
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: v1.0.0
+          name: 俄罗斯方块 Android v1.0.0 (Debug)
+          body: |
+            俄罗斯方块 Android 调试构建。
+            下载 app-debug.apk 安装到 Android 7.0+ 设备。
+          files: _src/app/build/outputs/apk/debug/app-debug.apk
+
+      - name: Publish source files to repository
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+        run: |
+          if [ ! -f tetris-source.zip ]; then
+            echo "No source archive to publish"
+            exit 0
+          fi
+          unzip -o -q tetris-source.zip -d .
+          rm -f tetris-source.zip
+          git rm -q --ignore-unmatch test_upload.txt
+          git add -A
+          if git diff --cached --quiet; then
+            echo "No source changes"
+            exit 0
+          fi
+          git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit -m 'Publish source files [skip ci]'
+          git push
