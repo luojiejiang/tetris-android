@@ -1,4 +1,4 @@
-﻿name: Build APK 3
+name: Build APK 3
 
 on:
   push:
@@ -86,9 +86,11 @@ jobs:
         uses: softprops/action-gh-release@v2
         with:
           tag_name: v1.0.0
-          name: 淇勭綏鏂柟鍧?Android v1.0.0 (Debug)
+          name: 俄罗斯方块 Android v1.0.0 (Debug)
           body: |
-            淇勭綏鏂柟鍧?Android 璋冭瘯鏋勫缓銆?            涓嬭浇 app-debug.apk 瀹夎鍒?Android 7.0+ 璁惧銆?          files: _src/app/build/outputs/apk/debug/app-debug.apk
+            俄罗斯方块 Android 调试构建。
+            下载 app-debug.apk 安装到 Android 7.0+ 设备。
+          files: _src/app/build/outputs/apk/debug/app-debug.apk
 
       - name: Publish source files to repository
         if: github.event_name == 'push' && github.ref == 'refs/heads/main'
@@ -107,4 +109,3 @@ jobs:
           fi
           git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit -m 'Publish source files [skip ci]'
           git push
-
