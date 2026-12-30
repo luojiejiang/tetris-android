@@ -88,6 +88,7 @@ public class GameView extends View implements TetrisEngine.Listener {
 
     public void tick(long dt) {
         engine.tick(dt);
+        invalidate();
     }
 
     public void moveLeft() {
