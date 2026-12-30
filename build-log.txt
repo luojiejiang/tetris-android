@@ -1,0 +1,140 @@
+===== ENV =====
+JAVA_HOME=/opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/17.0.21-2/x64
+openjdk version "17.0.21.1" 2026-11-17
+OpenJDK Runtime Environment Temurin-17.0.21.1+2 (build 17.0.21.1+2)
+OpenJDK 64-Bit Server VM Temurin-17.0.21.1+2 (build 17.0.21.1+2, mixed mode, sharing)
+ANDROID_HOME=/usr/local/lib/android/sdk
+ANDROID_SDK_ROOT=/usr/local/lib/android/sdk
+
+Welcome to Gradle 8.7!
+
+Here are the highlights of this release:
+ - Compiling and testing with Java 22
+ - Cacheable Groovy script compilation
+ - New methods in lazy collection properties
+
+For more details see https://docs.gradle.org/8.7/release-notes.html
+
+
+------------------------------------------------------------
+Gradle 8.7
+------------------------------------------------------------
+
+Build time:   2024-03-22 15:52:46 UTC
+Revision:     650af14d7653aa949fce5e886e685efc9cf97c10
+
+Kotlin:       1.9.22
+Groovy:       3.0.17
+Ant:          Apache Ant(TM) version 1.10.13 compiled on January 4 2023
+JVM:          17.0.21.1 (Eclipse Adoptium 17.0.21.1+2)
+OS:           Linux 7.0.0-1024-azure amd64
+
+===== SDK =====
+total 76
+drwxrwxrwx 11 root root  4096 Dec 14 21:42 .
+drwxr-xr-x  3 root root  4096 Dec 14 21:39 ..
+-rw-r--r--  1 root root    16 Dec 14 21:42 .knownPackages
+drwxrwxrwx  2 root root  4096 Dec 14 21:42 .temp
+drwxrwxrwx  8 root root  4096 Dec 14 21:39 build-tools
+drwxrwxrwx  4 root root  4096 Dec 14 21:42 cmake
+drwxrwxrwx  3 root root  4096 Dec 14 21:39 cmdline-tools
+drwxrwxrwx  4 root root  4096 Dec 14 21:42 extras
+drwxrwxrwx  2 root root  4096 Dec 30 00:35 licenses
+drwxrwxrwx  5 root root  4096 Dec 14 21:42 ndk
+-rw-r--r--  1 root root 24974 Dec 14 21:42 packages-list.txt
+drwxrwxrwx  3 root root  4096 Dec 14 21:39 platform-tools
+drwxrwxrwx 22 root root  4096 Dec 14 21:41 platforms
+total 88
+drwxrwxrwx 22 root root 4096 Dec 14 21:41 .
+drwxrwxrwx 11 root root 4096 Dec 14 21:42 ..
+drwxrwxrwx  6 root root 4096 Dec 14 21:41 android-34
+drwxrwxrwx  6 root root 4096 Dec 14 21:41 android-34-ext10
+drwxrwxrwx  6 root root 4096 Dec 14 21:41 android-34-ext11
+drwxrwxrwx  6 root root 4096 Dec 14 21:41 android-34-ext12
+drwxrwxrwx  6 root root 4096 Dec 14 21:41 android-34-ext8
+drwxrwxrwx  6 root root 4096 Dec 14 21:40 android-35
+drwxrwxrwx  6 root root 4096 Dec 14 21:40 android-35-ext14
+drwxrwxrwx  6 root root 4096 Dec 14 21:40 android-35-ext15
+drwxrwxrwx  6 root root 4096 Dec 14 21:40 android-36
+drwxrwxrwx  6 root root 4096 Dec 14 21:40 android-36-ext18
+drwxrwxrwx  6 root root 4096 Dec 14 21:40 android-36-ext19
+drwxrwxrwx  6 root root 4096 Dec 14 21:40 android-36.1
+drwxrwxrwx  6 root root 4096 Dec 14 21:40 android-37.0
+drwxrwxrwx  6 root root 4096 Dec 14 21:40 android-37.1
+drwxrwxrwx  6 root root 4096 Dec 14 21:40 android-37.2
+drwxrwxrwx  6 root root 4096 Dec 14 21:40 android-37.2-beta1
+drwxrwxrwx  6 root root 4096 Dec 14 21:40 android-37.2-beta2
+drwxrwxrwx  6 root root 4096 Dec 14 21:40 android-37.2-beta3
+drwxrwxrwx  6 root root 4096 Dec 14 21:40 android-37.2-ext25
+drwxrwxrwx  6 root root 4096 Dec 14 21:39 android-38.0-beta1
+total 32
+drwxrwxrwx  8 root root 4096 Dec 14 21:39 .
+drwxrwxrwx 11 root root 4096 Dec 14 21:42 ..
+drwxrwxrwx  6 root root 4096 Dec 14 21:39 34.0.0
+drwxrwxrwx  6 root root 4096 Dec 14 21:39 35.0.0
+drwxrwxrwx  6 root root 4096 Dec 14 21:39 35.0.1
+drwxrwxrwx  6 root root 4096 Dec 14 21:39 36.0.0
+drwxrwxrwx  6 root root 4096 Dec 14 21:39 36.1.0
+drwxrwxrwx  6 root root 4096 Dec 14 21:39 37.0.0
+===== SRC =====
+_src/.github/workflows/build.yml
+_src/.gitignore
+_src/README.md
+_src/app/build.gradle
+_src/app/src/main/AndroidManifest.xml
+_src/build.gradle
+_src/gradle.properties
+_src/settings.gradle
+===== BUILD =====
+To honour the JVM settings for this build a single-use Daemon process will be forked. For more on this, please refer to https://docs.gradle.org/8.7/userguide/gradle_daemon.html#sec:disabling_the_daemon in the Gradle documentation.
+Daemon will be stopped at the end of the build 
+> Task :app:preBuild UP-TO-DATE
+> Task :app:preDebugBuild UP-TO-DATE
+> Task :app:mergeDebugNativeDebugMetadata NO-SOURCE
+> Task :app:javaPreCompileDebug
+> Task :app:checkDebugAarMetadata
+> Task :app:generateDebugResValues
+> Task :app:mapDebugSourceSetPaths
+> Task :app:generateDebugResources
+> Task :app:packageDebugResources
+> Task :app:mergeDebugResources
+> Task :app:createDebugCompatibleScreenManifests
+> Task :app:extractDeepLinksDebug
+> Task :app:parseDebugLocalResources
+> Task :app:processDebugMainManifest
+> Task :app:processDebugManifest
+> Task :app:mergeDebugShaders
+> Task :app:compileDebugShaders NO-SOURCE
+> Task :app:generateDebugAssets UP-TO-DATE
+> Task :app:mergeDebugAssets
+> Task :app:compressDebugAssets
+> Task :app:desugarDebugFileDependencies
+> Task :app:processDebugJavaRes NO-SOURCE
+> Task :app:mergeDebugStartupProfile
+> Task :app:checkDebugDuplicateClasses
+> Task :app:processDebugManifestForPackage
+> Task :app:mergeDebugJavaResource
+> Task :app:mergeExtDexDebug
+> Task :app:mergeDebugJniLibFolders
+> Task :app:mergeLibDexDebug
+> Task :app:mergeDebugNativeLibs NO-SOURCE
+> Task :app:stripDebugDebugSymbols NO-SOURCE
+> Task :app:processDebugResources
+> Task :app:validateSigningDebug
+
+> Task :app:compileDebugJavaWithJavac
+Note: Some input files use or override a deprecated API.
+Note: Recompile with -Xlint:deprecation for details.
+
+> Task :app:dexBuilderDebug
+> Task :app:mergeDebugGlobalSynthetics
+> Task :app:writeDebugAppMetadata
+> Task :app:writeDebugSigningConfigVersions
+> Task :app:mergeProjectDexDebug
+> Task :app:packageDebug
+> Task :app:createDebugApkListingFileRedirect
+> Task :app:assembleDebug
+
+BUILD SUCCESSFUL in 30s
+33 actionable tasks: 33 executed
+EXIT=0
