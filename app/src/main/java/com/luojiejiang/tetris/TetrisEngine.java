@@ -287,7 +287,6 @@ public class TetrisEngine {
         if (!running || paused || gameOver) return;
         if (canMoveDown()) {
             currentY++;
-            addScore(1);
             lockTimer = 0;
         }
     }
@@ -302,7 +301,6 @@ public class TetrisEngine {
         if (!running || paused || gameOver) return;
         int d = dropDistance();
         currentY += d;
-        addScore(d * 2L);
         hardDrops++;
         if (listener != null) listener.onHardDrop();
         lockPiece();
@@ -468,14 +466,28 @@ public class TetrisEngine {
         score = (int) Math.min(Integer.MAX_VALUE, score + scaled);
     }
 
-    /** 清行炸弹：清除底部3行（上方方块下落），得 500×等级 分，并重置连击。 */
+    /** 清行炸弹：清除底部3行（上方方块下落），按3消计分并计入消行，空行不计分。 */
     public void bombClear() {
         if (gameOver || !running) return;
+        boolean hasBlocks = false;
+        for (int r = ROWS - 3; r < ROWS && !hasBlocks; r++) {
+            for (int c = 0; c < COLS; c++) {
+                if (board[r][c] != EMPTY) {
+                    hasBlocks = true;
+                    break;
+                }
+            }
+        }
         for (int r = ROWS - 1; r >= 3; r--) System.arraycopy(board[r - 3], 0, board[r], 0, COLS);
         for (int r = 0; r < 3; r++) for (int c = 0; c < COLS; c++) board[r][c] = EMPTY;
-        addScore(500L * level);
         comboCount = 0;
         if (pendingGarbage > 0) pendingGarbage = Math.max(0, pendingGarbage - 3);
+        if (!hasBlocks) return;
+        addScore(500L * level);
+        int oldLevel = level;
+        lines += 3;
+        level = 1 + lines / 10;
+        if (level != oldLevel && listener != null) listener.onLevelUp(level);
         if (listener != null) listener.onLineClear(3, 0);
     }
 
