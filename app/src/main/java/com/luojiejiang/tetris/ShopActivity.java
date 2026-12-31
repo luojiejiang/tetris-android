@@ -1,6 +1,9 @@
 package com.luojiejiang.tetris;
 
 import android.os.Bundle;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.RectF;
 import android.view.Gravity;
 import android.view.View;
 import android.view.ViewGroup;
@@ -155,6 +158,61 @@ public class ShopActivity extends BaseActivity {
         }
     }
 
+    private View productPreview(final Shop.Product p) {
+        if ("frame".equals(p.kind)) {
+            AvatarView av = new AvatarView(this);
+            av.setAvatar(data.avatar, p.id, theme);
+            return av;
+        }
+        if ("avatar".equals(p.kind)) {
+            TextView tv = Ui.text(this, Shop.avatarEmoji(p.id), theme.text, 30, false);
+            tv.setGravity(Gravity.CENTER);
+            tv.setBackground(Ui.round(theme.grid, 14, this));
+            return tv;
+        }
+        if ("theme".equals(p.kind)) {
+            return new View(this) {
+                @Override
+                protected void onDraw(Canvas canvas) {
+                    Theme t = Theme.of(p.id);
+                    float w = getWidth(), h = getHeight();
+                    Paint paint = new Paint(Paint.ANTI_ALIAS_FLAG);
+                    paint.setColor(t.bg);
+                    canvas.drawRoundRect(new RectF(0, 0, w, h), w * 0.22f, w * 0.22f, paint);
+                    paint.setColor(t.board);
+                    canvas.drawRoundRect(new RectF(w * 0.16f, h * 0.20f, w * 0.84f, h * 0.84f), w * 0.08f, w * 0.08f, paint);
+                    paint.setColor(t.accent);
+                    canvas.drawRect(w * 0.25f, h * 0.38f, w * 0.46f, h * 0.66f, paint);
+                    paint.setColor(t.accent2);
+                    canvas.drawRect(w * 0.54f, h * 0.38f, w * 0.75f, h * 0.66f, paint);
+                    paint.setColor(t.gold);
+                    canvas.drawCircle(w * 0.5f, h * 0.18f, w * 0.06f, paint);
+                }
+            };
+        }
+        // 方块皮肤：2×2 色块预览
+        return new View(this) {
+            @Override
+            protected void onDraw(Canvas canvas) {
+                float w = getWidth(), h = getHeight();
+                Paint paint = new Paint(Paint.ANTI_ALIAS_FLAG);
+                paint.setColor(theme.surface);
+                canvas.drawRoundRect(new RectF(0, 0, w, h), w * 0.22f, w * 0.22f, paint);
+                float cell = Math.min(w, h) * 0.34f;
+                float ox = (w - cell * 2f) / 2f;
+                float oy = (h - cell * 2f) / 2f;
+                float r = "skin_pixel".equals(p.id) ? 0f : cell * 0.16f;
+                for (int i = 0; i < 4; i++) {
+                    int type = i + 1;
+                    paint.setColor(Theme.pieceColor(p.id, false, type));
+                    float l = ox + (i % 2) * cell + 1.5f;
+                    float t = oy + (i / 2) * cell + 1.5f;
+                    canvas.drawRoundRect(new RectF(l, t, l + cell - 3f, t + cell - 3f), r, r, paint);
+                }
+            }
+        };
+    }
+
     private void addProduct(final Shop.Product p) {
         boolean owned = Shop.isOwned(data, p);
         boolean equipped = isEquipped(p);
@@ -164,6 +222,10 @@ public class ShopActivity extends BaseActivity {
         LinearLayout c = (LinearLayout) card(body);
         LinearLayout top = Ui.row(this);
         top.setGravity(Gravity.CENTER_VERTICAL);
+        View preview = productPreview(p);
+        LinearLayout.LayoutParams plp = new LinearLayout.LayoutParams(pad(56), pad(56));
+        plp.setMargins(0, 0, pad(10), 0);
+        top.addView(preview, plp);
         top.addView(Ui.text(this, p.name, theme.text, 15, true), new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
         top.addView(Ui.badge(this, p.rarity, theme.accent2));
         c.addView(top, matchWrap());
