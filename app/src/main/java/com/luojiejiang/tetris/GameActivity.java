@@ -594,8 +594,8 @@ public class GameActivity extends BaseActivity implements GameView.GameEvents {
         long now = SystemClock.uptimeMillis();
         TetrisEngine e = gameView.engine;
         long duration = Math.max(0, now - startRealtime);
-        int score = e.score;
         int lines = e.lines;
+        int score = lines > 0 ? e.score : 0;
         boolean won = result == 1;
         int opponentScore = bot != null ? bot.engine.score : 0;
 
@@ -609,7 +609,7 @@ public class GameActivity extends BaseActivity implements GameView.GameEvents {
         boolean newRecord = score > data.highScore;
         data.highScore = Math.max(data.highScore, score);
         if (battle) data.bestBattleScore = Math.max(data.bestBattleScore, score);
-        data.addTopScore(score);
+        if (score > 0) data.addTopScore(score);
         data.maxCombo = Math.max(data.maxCombo, maxComboInGame);
         data.maxLinesInGame = Math.max(data.maxLinesInGame, lines);
         data.maxHardDropsInGame = Math.max(data.maxHardDropsInGame, e.hardDrops);
@@ -655,7 +655,7 @@ public class GameActivity extends BaseActivity implements GameView.GameEvents {
             }
         }
 
-        int coins = score < 1000 ? 10 : (score < 3000 ? 20 : (score < 5000 ? 30 : (score < 8000 ? 40 : 50)));
+        int coins = lines == 0 ? 0 : (score < 1000 ? 10 : (score < 3000 ? 20 : (score < 5000 ? 30 : (score < 8000 ? 40 : 50))));
         int expGain;
         if (battle) {
             expGain = result == 1 ? 100 : (result == 3 ? 50 : 30);
@@ -671,7 +671,8 @@ public class GameActivity extends BaseActivity implements GameView.GameEvents {
         StringBuilder msg = new StringBuilder();
         msg.append("本局得分：").append(score).append(newRecord ? "  🎉 新纪录！" : "").append("\n");
         msg.append("消除行数：").append(lines).append("    Tetris：").append(gameTetris).append("\n");
-        msg.append("到达等级：Lv.").append(e.level).append("\n");
+        msg.append("本局等级：Lv.").append(e.level).append("（每消除10行升1级）\n");
+        if (lines == 0) msg.append("提示：本局未消除行，不计分、不发金币\n");
         msg.append("用时：").append(formatDuration(duration)).append("\n");
         if (battle) {
             msg.append(result == 1 ? "结果：胜利！" : (result == 3 ? "结果：平局" : "结果：失败"))
