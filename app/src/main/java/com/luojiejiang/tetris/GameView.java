@@ -262,16 +262,59 @@ public class GameView extends View implements TetrisEngine.Listener {
         canvas.drawRoundRect(rect, radius, radius, paint);
         paint.setAlpha(255);
 
-        // 顶部高光
-        paint.setColor(adjust(color, 0.35f));
-        RectF hi = new RectF(rect.left + rect.width() * 0.08f, rect.top + rect.height() * 0.08f,
-                rect.right - rect.width() * 0.08f, rect.top + rect.height() * 0.36f);
-        canvas.drawRoundRect(hi, radius * 0.7f, radius * 0.7f, paint);
-        // 底部阴影
-        paint.setColor(adjust(color, -0.32f));
-        RectF lo = new RectF(rect.left + rect.width() * 0.08f, rect.bottom - rect.height() * 0.26f,
-                rect.right - rect.width() * 0.08f, rect.bottom - rect.height() * 0.06f);
-        canvas.drawRoundRect(lo, radius * 0.7f, radius * 0.7f, paint);
+        if (pixel) {
+            // 像素皮肤：纯色块 + 深色描边 + 左上像素高光
+            paint.setStyle(Paint.Style.STROKE);
+            paint.setStrokeWidth(Math.max(1f, size * 0.07f));
+            paint.setColor(adjust(color, -0.55f));
+            canvas.drawRoundRect(rect, radius, radius, paint);
+            paint.setStyle(Paint.Style.FILL);
+            paint.setColor(adjust(color, 0.5f));
+            float px = rect.left + rect.width() * 0.16f;
+            float py = rect.top + rect.height() * 0.16f;
+            float ps = rect.width() * 0.16f;
+            canvas.drawRect(px, py, px + ps, py + ps, paint);
+        } else {
+            // 霓虹皮肤：外发光描边
+            if ("skin_neon".equals(data.skin)) {
+                paint.setStyle(Paint.Style.STROKE);
+                paint.setStrokeWidth(Math.max(1.5f, size * 0.10f));
+                paint.setColor(adjust(color, 0.55f));
+                paint.setAlpha(110);
+                float e = size * 0.06f;
+                canvas.drawRoundRect(new RectF(rect.left - e, rect.top - e, rect.right + e, rect.bottom + e),
+                        radius + e, radius + e, paint);
+                paint.setStyle(Paint.Style.FILL);
+                paint.setAlpha(255);
+            }
+            // 糖果 / 水晶皮肤：白色描边
+            if ("skin_candy".equals(data.skin) || "skin_crystal".equals(data.skin)) {
+                paint.setStyle(Paint.Style.STROKE);
+                paint.setStrokeWidth(Math.max(1f, size * 0.06f));
+                paint.setColor(0xCCFFFFFF);
+                canvas.drawRoundRect(rect, radius, radius, paint);
+                paint.setStyle(Paint.Style.FILL);
+            }
+            // 黄金皮肤：斜向金属高光
+            if ("skin_gold".equals(data.skin)) {
+                paint.setStyle(Paint.Style.STROKE);
+                paint.setStrokeWidth(Math.max(1f, size * 0.08f));
+                paint.setColor(0x66FFFFFF);
+                canvas.drawLine(rect.left + rect.width() * 0.25f, rect.bottom - rect.height() * 0.25f,
+                        rect.right - rect.width() * 0.25f, rect.top + rect.height() * 0.25f, paint);
+                paint.setStyle(Paint.Style.FILL);
+            }
+            // 顶部高光
+            paint.setColor(adjust(color, 0.35f));
+            RectF hi = new RectF(rect.left + rect.width() * 0.08f, rect.top + rect.height() * 0.08f,
+                    rect.right - rect.width() * 0.08f, rect.top + rect.height() * 0.36f);
+            canvas.drawRoundRect(hi, radius * 0.7f, radius * 0.7f, paint);
+            // 底部阴影
+            paint.setColor(adjust(color, -0.32f));
+            RectF lo = new RectF(rect.left + rect.width() * 0.08f, rect.bottom - rect.height() * 0.26f,
+                    rect.right - rect.width() * 0.08f, rect.bottom - rect.height() * 0.06f);
+            canvas.drawRoundRect(lo, radius * 0.7f, radius * 0.7f, paint);
+        }
 
         // 色盲辅助图案
         if (data.colorblind && type != TetrisEngine.GARBAGE) {
