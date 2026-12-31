@@ -61,6 +61,7 @@ public class Theme {
     public static final int[] DARK = {0, 0xFF2F7F7F, 0xFF8A8A2F, 0xFF6A3F8F, 0xFF2F7F3F, 0xFF8F3F3F, 0xFF3F4F9F, 0xFF9F6F3F};
     public static final int[] RAINBOW = {0, 0xFFFF0000, 0xFFFF7F00, 0xFFFFFF00, 0xFF00FF00, 0xFF00FFFF, 0xFF0000FF, 0xFF8B00FF};
     public static final int[] CRYSTAL = {0, 0xFF99FFFF, 0xFFFFFF99, 0xFFE0B0FF, 0xFF99FFB3, 0xFFFFB3B3, 0xFFB3C6FF, 0xFFFFD699};
+    public static final int[] PIXEL = {0, 0xFF4FC3F7, 0xFFFFF176, 0xFFBA68C8, 0xFF81C784, 0xFFE57373, 0xFF7986CB, 0xFFFFB74D};
     public static final int[] COLORBLIND = {0, 0xFF0072B2, 0xFFF0E442, 0xFFCC79A7, 0xFF009E73, 0xFFD55E00, 0xFF56B4E9, 0xFFE69F00};
 
     public static int[] palette(String skin) {
@@ -70,6 +71,7 @@ public class Theme {
         if ("skin_dark".equals(skin)) return DARK;
         if ("skin_rainbow".equals(skin)) return RAINBOW;
         if ("skin_crystal".equals(skin)) return CRYSTAL;
+        if ("skin_pixel".equals(skin)) return PIXEL;
         return CLASSIC;
     }
 
