@@ -1,5 +1,6 @@
 package com.luojiejiang.tetris;
 
+import android.app.AlertDialog;
 import android.app.Dialog;
 import android.content.Intent;
 import android.content.res.ColorStateList;
@@ -17,11 +18,13 @@ import android.widget.ProgressBar;
 import android.widget.ScrollView;
 import android.widget.TextView;
 
+import java.util.ArrayList;
 import java.util.List;
 
 /** 主界面：个人资料、模式入口、聊天预览与底部导航。 */
 public class MainActivity extends BaseActivity {
     private Dialog profileDialog;
+    private Dialog avatarDialog;
     private int claimableAchievements = 0;
 
     @Override
@@ -355,6 +358,16 @@ public class MainActivity extends BaseActivity {
         int expNow = (int) data.exp;
         int expNeed = data.expNeeded();
         info.addView(Ui.text(this, "EXP " + expNow + " / " + expNeed, theme.accent, 11.5f, true));
+        Button avatarBtn = Ui.button(this, "更换头像", theme.grid, theme.text, 11.5f, new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                dlg.dismiss();
+                chooseAvatar();
+            }
+        });
+        LinearLayout.LayoutParams alp = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, pad(34));
+        alp.topMargin = pad(4);
+        info.addView(avatarBtn, alp);
         head.addView(info, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
         box.addView(head, matchWrap());
 
@@ -409,6 +422,55 @@ public class MainActivity extends BaseActivity {
             w.setLayout(ViewGroup.LayoutParams.MATCH_PARENT, (int) (getResources().getDisplayMetrics().heightPixels * 0.82));
             w.setGravity(Gravity.BOTTOM);
         }
+    }
+
+    private void chooseAvatar() {
+        final String[] free = {"🐱", "🐶", "🐼", "🦊", "🐸", "🐧", "🐨", "🦁", "🐯", "🐰", "🐵", "🐷"};
+        final List<String> options = new ArrayList<>();
+        for (String s : free) options.add(s);
+        for (Shop.Product p : Shop.AVATARS) {
+            if (data.ownedAvatars.contains(p.id)) {
+                String emoji = Shop.avatarEmoji(p.id);
+                if (!options.contains(emoji)) options.add(emoji);
+            }
+        }
+        LinearLayout box = Ui.column(this);
+        box.setPadding(pad(14), pad(6), pad(14), pad(6));
+        LinearLayout row = Ui.row(this);
+        row.setGravity(Gravity.CENTER);
+        box.addView(row, matchWrap());
+        for (int i = 0; i < options.size(); i++) {
+            if (i > 0 && i % 5 == 0) {
+                row = Ui.row(this);
+                row.setGravity(Gravity.CENTER);
+                box.addView(row, matchWrap());
+            }
+            final String emoji = options.get(i);
+            TextView tv = Ui.text(this, emoji, theme.text, 28, false);
+            tv.setGravity(Gravity.CENTER);
+            tv.setBackground(Ui.round(emoji.equals(data.avatar) ? theme.accent : theme.grid, 14, this));
+            tv.setOnClickListener(new View.OnClickListener() {
+                @Override
+                public void onClick(View v) {
+                    data.avatar = emoji;
+                    data.save();
+                    if (avatarDialog != null) avatarDialog.dismiss();
+                    Ui.toast(MainActivity.this, "头像已更换");
+                    buildUi();
+                }
+            });
+            LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(0, pad(52), 1f);
+            lp.setMargins(pad(3), pad(3), pad(3), pad(3));
+            row.addView(tv, lp);
+        }
+        TextView note = Ui.text(this, "更多特殊头像可在商店购买后使用", theme.subtext, 11.5f, false);
+        note.setPadding(0, pad(8), 0, 0);
+        box.addView(note, matchWrap());
+        avatarDialog = new AlertDialog.Builder(this, android.R.style.Theme_Material_Light_Dialog_Alert)
+                .setTitle("选择头像")
+                .setView(box)
+                .setNegativeButton("取消", null)
+                .show();
     }
 
     private void openDrawerItem(String kind) {
@@ -495,7 +557,7 @@ public class MainActivity extends BaseActivity {
     private void showHelp() {
         String msg = "【经典模式】\n10×20 棋盘，7 种方块 7-bag 随机，SRS 旋转与踢墙。\n"
                 + "单/双/三/四行消除：100/300/500/800 × 等级；连击额外 +50 × 连击 × 等级。\n"
-                + "软降 +1/格，硬降 +2/格。每消除 10 行升 1 级，等级越高下落越快。\n\n"
+                + "只有消除行才会获得分数与金币；软降/硬降不再加分。每消除 10 行升 1 级，等级越高下落越快。\n\n"
                 + "【对战模式】\n与电脑对手实时对战，消除 2~4 行可向对手投掷干扰行；干扰行出现后 1.5 秒落下，期间消除行可抵消。\n"
                 + "先达到 5000 分且分数更高者获胜，或对手顶出即获胜；限时 3 分钟。\n\n"
                 + "【操作】\n◀ ▶ 左右移动，⬇ 软降，↻ 旋转，⤓ 立即硬降；也可在棋盘上滑动操作。\n"
